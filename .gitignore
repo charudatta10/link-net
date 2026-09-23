@@ -174,3 +174,9 @@ pyrightconfig.json
 .secrets.*
 
 archive/
+# Project hygiene
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.*.swp

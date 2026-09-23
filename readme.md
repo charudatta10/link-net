@@ -22,7 +22,7 @@
 
 ## Documentation 🗎
 
-Links aggregated repository.  
+Links aggregated repository. See the [docs](docs/index.md) for the full overview and quickstart.  
 
 ## What is this?
 
