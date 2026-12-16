@@ -7,22 +7,22 @@
     <meta name="description" content="{{description}} — find all of {{name}}'s links in one place.">
     <meta name="theme-color" content="#08111f">
     <title>{{name}} · Link Net</title>
-    <link rel="icon" href="{{'static/images/svgs/favicon.svg'}}" type="image/svg+xml">
-    <link rel="stylesheet" href="{{'static/styles/style.css'}}">
+    <link rel="icon" href="{{favicon}}" type="image/svg+xml">
+    <style>{{style}}</style>
 </head>
 
-<body style="background-image: url('{{'static/images/background.png'}}');">
+<body style="background-image: url('{{background_image}}');">
     <div class="page-shell">
         <main id="main-content">
             <header id="profile">
                 <div class="avatar-wrap">
                     <div id="profile-picture">
-                        <img src="{{'static/images/profile-picture.png'}}" alt="Profile picture of {{name}}">
+                        <img src="{{profile_image}}" alt="Profile picture of {{name}}">
                     </div>
                     <span class="status-dot" aria-label="Available"></span>
                 </div>
                 <div class="eyebrow">WELCOME TO MY CORNER OF THE INTERNET</div>
-                <h1 id="name">{{name}} <img src="{{'static/images/svgs/verified.svg'}}" alt="Verified profile"
+                <h1 id="name">{{name}} <img src="{{verified_icon}}" alt="Verified profile"
                         title="Verified"></h1>
                 <p id="handle">@{{handle}}</p>
                 <p id="description">{{description}}</p>
@@ -34,7 +34,7 @@
                     <a href="{{ value }}" target="_blank" rel="noopener noreferrer" aria-label="Open {{ key }}">
                         <span class="link-content">
                             <span class="link-icon">
-                                <img src="{{'static/images/svgs/'}}{{ key }}.svg" alt="">
+                                <img src="{{icons[key]}}" alt="">
                             </span>
                             <span class="link-name">{{ key }}</span>
                             <span class="link-arrow" aria-hidden="true">↗</span>

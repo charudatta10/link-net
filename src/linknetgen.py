@@ -1,5 +1,7 @@
 import json
 import logging
+import base64
+import mimetypes
 from pathlib import Path
 
 from jinja2 import Template
@@ -22,6 +24,13 @@ class LinkNetGen:
     def __init__(self) -> None:
         self.template_path = Path(__file__).parent / "template"
         self.config_path = Path(__file__).parent
+        self.static_path = Path(__file__).parent / "static"
+
+    def embed_asset(self, path: Path) -> str:
+        """Return a local asset as a data URI for the standalone site."""
+        mime_type = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+        encoded = base64.b64encode(path.read_bytes()).decode("ascii")
+        return f"data:{mime_type};base64,{encoded}"
 
     def add_template(self):
         """
@@ -75,7 +84,24 @@ class LinkNetGen:
         Renders the template with the configuration data.
         """
         try:
-            self.doc = self.template.render(**self.data)
+            render_data = dict(self.data)
+            render_data["style"] = (
+                self.static_path / "styles" / "style.css"
+            ).read_text(encoding="utf-8")
+            render_data["profile_image"] = self.embed_asset(
+                self.static_path / "images" / "profile-picture.png"
+            )
+            render_data["background_image"] = self.embed_asset(
+                self.static_path / "images" / "background.png"
+            )
+            svg_path = self.static_path / "images" / "svgs"
+            render_data["favicon"] = self.embed_asset(svg_path / "favicon.svg")
+            render_data["verified_icon"] = self.embed_asset(svg_path / "verified.svg")
+            render_data["icons"] = {
+                key: self.embed_asset(svg_path / f"{key}.svg")
+                for key in render_data.get("links", {})
+            }
+            self.doc = self.template.render(**render_data)
             logging.info("Template rendered successfully.")
         except Exception as e:
             logging.error(f"Failed to render template: {e}")
